@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚔️ Scoreboard Litigate — Chi Ha Ragione? 💑</title>
+  <style>
+    /* ===========================
+       SCOREBOARD LITIGATE — CSS
+       Mobile-first, romantico e goliardico
+       =========================== */
+
+    /* --- Reset & Base --- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --pink-light: #ffe0ec;
+      --pink: #ff6b9d;
+      --pink-dark: #e84393;
+      --red: #e74c3c;
+      --red-dark: #c0392b;
+      --coral: #ff7675;
+      --peach: #fab1a0;
+      --gold: #f9ca24;
+      --gold-dark: #f0932b;
+      --purple: #a29bfe;
+      --purple-dark: #6c5ce7;
+      --teal: #00cec9;
+      --white: #ffffff;
+      --off-white: #fef9f9;
+      --gray-light: #f5f0f0;
+      --gray: #b2bec3;
+      --gray-dark: #636e72;
+      --dark: #2d3436;
+      --shadow-sm: 0 2px 8px rgba(232, 67, 147, 0.15);
+      --shadow-md: 0 4px 16px rgba(232, 67, 147, 0.2);
+      --shadow-lg: 0 8px 32px rgba(232, 67, 147, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.3s ease;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--pink-light) 0%, var(--off-white) 50%, #f3e7ff 100%);
+      color: var(--dark);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 1rem;
+    }
+
+    /* --- Screen-reader only utility --- */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* --- Header --- */
+    #app-header {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    #app-header h1 {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--pink-dark), var(--red), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--gray-dark);
+      margin-top: 0.3rem;
+    }
+
+    /* --- Main container --- */
+    #app-main {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* --- Scoreboard Section --- */
+    #scoreboard {
+      margin-bottom: 1.5rem;
+    }
+
+    .scoreboard-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .partner-score {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 0.8rem;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .partner-score:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .partner-emoji {
+      font-size: 2.2rem;
+    }
+
+    .partner-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+
+    .partner-points {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--pink-dark), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    /* --- Leader highlight --- */
+    .partner-score.leader {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(249, 202, 36, 0.4), var(--shadow-md);
+      transform: scale(1.05);
+      background: linear-gradient(135deg, var(--white) 0%, #fff9e6 100%);
+    }
+
+    .partner-score.leader .partner-name::after {
+      content: ' 👑';
+    }
+
+    /* --- VS Divider --- */
+    .vs-divider {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      padding: 0 0.3rem;
+      flex-shrink: 0;
+    }
+
+    /* --- Leader Badge --- */
+    .leader-badge {
+      text-align: center;
+      margin-top: 0.8rem;
+      padding: 0.5rem 1rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--dark);
+      border-radius: var(--radius-lg);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* --- Progress Bar --- */
+    #progress-section {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    #progress-section h2 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      color: var(--dark);
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 24px;
+      background: var(--gray-light);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+      border: 2px solid var(--white);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--pink-dark), var(--red), var(--gold));
+      background-size: 200% 100%;
+      border-radius: 10px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: progressShimmer 2s ease-in-out infinite;
+      position: relative;
+    }
+
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 100%
+      );
+      animation: progressShine 2s ease-in-out infinite;
+    }
+
+    /* --- Form Section --- */
+    #add-discussion-section {
+      margin-bottom: 1.5rem;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #add-discussion-section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      color: var(--pink-dark);
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--gray-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .form-input-row input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: 2px solid var(--gray-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    .form-input-row input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.2);
+    }
+
+    .form-input-row input.input-error {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+      animation: shake 0.5s ease-in-out;
+    }
+
+    .form-input-row button {
+      padding: 0.7rem 1.2rem;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .form-input-row button:hover {
+      background: linear-gradient(135deg, var(--pink-dark), var(--red));
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-input-row button:active {
+      transform: translateY(0);
+    }
+
+    .form-error {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    /* --- Game Complete Section --- */
+    #game-complete-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .game-complete-container {
+      text-align: center;
+      background: linear-gradient(135deg, #fff9e6, #ffe0ec, #f3e7ff);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid var(--gold);
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .game-complete-container h2 {
+      font-size: 1.5rem;
+      color: var(--pink-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .game-complete-container p {
+      font-size: 1rem;
+      color: var(--gray-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .winner-announcement {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark), var(--pink-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0.8rem 0;
+    }
+
+    .reset-btn {
+      margin-top: 1rem;
+      padding: 0.8rem 2rem;
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-lg);
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .reset-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .reset-btn:active {
+      transform: translateY(0);
+    }
+
+    /* --- Discussions Lists --- */
+    #open-discussions-section,
+    #resolved-discussions-section {
+      margin-bottom: 1.5rem;
+    }
+
+    #open-discussions-section h2,
+    #resolved-discussions-section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      color: var(--dark);
+    }
+
+    .count-badge {
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+      font-weight: 400;
+    }
+
+    .discussions-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .discussion-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      border-left: 4px solid var(--pink);
+    }
+
+    .discussion-item:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateX(3px);
+    }
+
+    .discussion-item.discussion-open {
+      border-left-color: var(--coral);
+    }
+
+    .discussion-item.discussion-resolved {
+      border-left-color: var(--teal);
+      opacity: 0.85;
+    }
+
+    .discussion-item.discussion-new {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .discussion-title {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+      color: var(--dark);
+    }
+
+    .discussion-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .resolve-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.5rem 0.8rem;
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .resolve-partner1 {
+      background: #e8f4fd;
+      color: #2980b9;
+      border-color: #bee3f8;
+    }
+
+    .resolve-partner1:hover {
+      background: #bee3f8;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(41, 128, 185, 0.2);
+    }
+
+    .resolve-partner2 {
+      background: #fde8f0;
+      color: var(--pink-dark);
+      border-color: #f8bee3;
+    }
+
+    .resolve-partner2:hover {
+      background: #f8bee3;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(232, 67, 147, 0.2);
+    }
+
+    .discussion-winner {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--gray-dark);
+      font-size: 0.95rem;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* --- Footer --- */
+    #app-footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-top: 1rem;
+      color: var(--gray-dark);
+      font-size: 0.85rem;
+    }
+
+    .footer-small {
+      font-size: 0.75rem;
+      margin-top: 0.3rem;
+      opacity: 0.7;
+    }
+
+    /* ===========================
+       KEYFRAME ANIMATIONS
+       =========================== */
+
+    /* Shake — errori input */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+      20%, 40%, 60%, 80% { transform: translateX(4px); }
+    }
+
+    /* FadeIn — nuove discussioni */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Pulse — cambio punteggio */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Confetti burst — celebrazione vittoria */
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes celebrationPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(249, 202, 36, 0.4);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 30px 10px rgba(249, 202, 36, 0.2);
+      }
+    }
+
+    /* Progress bar shimmer */
+    @keyframes progressShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    @keyframes progressShine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* --- Animation utility classes --- */
+    .animate-shake {
+      animation: shake 0.5s ease-in-out;
+    }
+
+    .animate-fadeIn {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .animate-pulse {
+      animation: pulse 0.4s ease-in-out;
+    }
+
+    .animate-celebration {
+      animation: celebrationPulse 1.5s ease-in-out infinite;
+    }
+
+    /* --- Confetti overlay --- */
+    .confetti-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+
+    /* ===========================
+       DESKTOP — min-width: 768px
+       =========================== */
+    @media (min-width: 768px) {
+      body {
+        padding: 2rem;
+      }
+
+      #app-header h1 {
+        font-size: 2.6rem;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+      }
+
+      #app-main {
+        max-width: 720px;
+      }
+
+      .partner-score {
+        padding: 1.8rem 1.5rem;
+      }
+
+      .partner-emoji {
+        font-size: 3rem;
+      }
+
+      .partner-name {
+        font-size: 1.15rem;
+      }
+
+      .partner-points {
+        font-size: 3.5rem;
+      }
+
+      .vs-divider {
+        font-size: 1.3rem;
+        padding: 0 1rem;
+      }
+
+      .scoreboard-container {
+        gap: 1rem;
+      }
+
+      #add-discussion-section {
+        padding: 1.5rem;
+      }
+
+      .form-input-row input {
+        font-size: 1rem;
+        padding: 0.8rem 1.2rem;
+      }
+
+      .form-input-row button {
+        padding: 0.8rem 1.8rem;
+        font-size: 1rem;
+      }
+
+      .discussion-item {
+        padding: 1.2rem 1.5rem;
+      }
+
+      .discussion-actions {
+        flex-wrap: nowrap;
+      }
+
+      .resolve-btn {
+        min-width: 160px;
+        font-size: 0.9rem;
+      }
+
+      .game-complete-container {
+        padding: 3rem 2rem;
+      }
+
+      .game-complete-container h2 {
+        font-size: 2rem;
+      }
+
+      .winner-announcement {
+        font-size: 1.8rem;
+      }
+
+      .progress-bar-container {
+        height: 28px;
+      }
+
+      #progress-section h2 {
+        font-size: 1.15rem;
+      }
+
+      #open-discussions-section h2,
+      #resolved-discussions-section h2 {
+        font-size: 1.2rem;
+      }
+
+      #app-footer {
+        font-size: 0.9rem;
+        margin-top: 2rem;
+      }
+    }
+
+    /* ===========================
+       REDUCED MOTION — Accessibility
+       =========================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header con titolo goliardico -->
+  <header id="app-header">
+    <h1>⚔️ Scoreboard Litigate 💑</h1>
+    <p class="subtitle">Il tabellone definitivo delle discussioni di coppia 🏆</p>
+  </header>
+
+  <main id="app-main">
+
+    <!-- Sezione Scoreboard -->
+    <section id="scoreboard" aria-label="Tabellone punteggi">
+      <h2 class="sr-only">Punteggi</h2>
+
+      <div class="scoreboard-container">
+        <div class="partner-score" id="partner1-card">
+          <span class="partner-emoji" aria-hidden="true">👨</span>
+          <span class="partner-name">Lui</span>
+          <span class="partner-points" id="partner1-score">0</span>
+        </div>
+
+        <div class="vs-divider" aria-hidden="true">
+          <span>⚡ VS ⚡</span>
+        </div>
+
+        <div class="partner-score" id="partner2-card">
+          <span class="partner-emoji" aria-hidden="true">👩</span>
+          <span class="partner-name">Lei</span>
+          <span class="partner-points" id="partner2-score">0</span>
+        </div>
+      </div>
+
+      <!-- Leader badge — mostrato via JS quando qualcuno è in vantaggio -->
+      <div id="leader-badge" class="leader-badge" hidden>
+        <span id="leader-message">🥇 Nessuno in vantaggio... per ora!</span>
+      </div>
+    </section>
+
+    <!-- Progress Bar verso le 30 discussioni -->
+    <section id="progress-section" aria-label="Progresso verso le 30 discussioni">
+      <h2>📊 Progresso: <span id="resolved-count">0</span>/30 discussioni risolte</h2>
+      <div class="progress-bar-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="30" aria-label="Discussioni risolte su 30">
+        <div class="progress-bar-fill" id="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <!-- Form per aggiungere nuove discussioni -->
+    <section id="add-discussion-section" aria-label="Aggiungi nuova discussione">
+      <h2>🥊 Nuova Discussione</h2>
+      <form id="add-discussion-form">
+        <div class="form-group">
+          <label for="discussion-title">Di cosa state litigando stavolta? 😏</label>
+          <div class="form-input-row">
+            <input
+              type="text"
+              id="discussion-title"
+              name="title"
+              placeholder="Es: Chi doveva portare fuori il cane..."
+              autocomplete="off"
+              required
+            >
+            <button type="submit" id="add-discussion-btn">➕ Aggiungi</button>
+          </div>
+          <span id="form-error" class="form-error" role="alert" hidden>
+            ⚠️ Scrivi qualcosa, dai! Non litigate nel vuoto! 😤
+          </span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Messaggio di completamento gioco (nascosto di default) -->
+    <section id="game-complete-section" hidden aria-label="Gioco completato">
+      <div class="game-complete-container">
+        <h2 id="game-complete-title">🎉 Gioco Completato! 🎉</h2>
+        <p id="game-complete-message">Il verdetto finale è...</p>
+        <p id="game-complete-winner" class="winner-announcement"></p>
+        <button type="button" id="reset-game-btn" class="reset-btn">🔄 Ricominciamo da capo!</button>
+      </div>
+    </section>
+
+    <!-- Lista discussioni aperte -->
+    <section id="open-discussions-section" aria-label="Discussioni aperte">
+      <h2>🔥 Discussioni Aperte <span id="open-count" class="count-badge">(0)</span></h2>
+      <ul id="open-discussions-list" class="discussions-list">
+        <!-- Le discussioni aperte verranno renderizzate qui via JS -->
+        <!-- Struttura di ogni item:
+        <li class="discussion-item discussion-open" data-id="...">
+          <span class="discussion-title">Titolo discussione</span>
+          <div class="discussion-actions">
+            <button class="resolve-btn resolve-partner1" data-winner="partner1">👨 Lui ha ragione</button>
+            <button class="resolve-btn resolve-partner2" data-winner="partner2">👩 Lei ha ragione</button>
+          </div>
+        </li>
+        -->
+      </ul>
+      <p id="no-open-discussions" class="empty-state">
+        😴 Nessuna discussione aperta. Che pace... sospetta! 🤔
+      </p>
+    </section>
+
+    <!-- Lista discussioni risolte -->
+    <section id="resolved-discussions-section" aria-label="Discussioni risolte">
+      <h2>✅ Discussioni Risolte <span id="resolved-list-count" class="count-badge">(0)</span></h2>
+      <ul id="resolved-discussions-list" class="discussions-list">
+        <!-- Le discussioni risolte verranno renderizzate qui via JS -->
+        <!-- Struttura di ogni item:
+        <li class="discussion-item discussion-resolved" data-id="...">
+          <span class="discussion-title">Titolo discussione</span>
+          <span class="discussion-winner">🏆 Vinto da: 👨 Lui</span>
+        </li>
+        -->
+      </ul>
+      <p id="no-resolved-discussions" class="empty-state">
+        🤷 Nessuna discussione risolta ancora. Iniziate a litigare! 💪
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Footer con messaggio divertente -->
+  <footer id="app-footer">
+    <p>Fatto con ❤️ e un po' di 🤬 — Perché l'amore è bello, ma avere ragione è meglio! 😂</p>
+    <p class="footer-small">⚔️ Scoreboard Litigate v1.0 — Nessun partner è stato maltrattato nella creazione di questo sito 🕊️</p>
+  </footer>
+
+  <script>
+    // ===========================
+    // STATE MANAGER
+    // Gestisce lo stato centrale dell'applicazione.
+    // Funzioni pure: prendono lo stato in input e restituiscono un nuovo stato.
+    // ===========================
+
+    /**
+     * Crea lo stato iniziale dell'applicazione.
+     * @returns {AppState} Stato iniziale con punteggi a zero e nessuna discussione.
+     */
+    function createInitialState() {
+      return {
+        partner1: { name: "Lui", emoji: "👨", score: 0 },
+        partner2: { name: "Lei", emoji: "👩", score: 0 },
+        discussions: [],
+        targetScore: 30
+      };
+    }
+
+    /**
+     * Aggiunge una nuova discussione allo stato.
+     * @param {AppState} state - Lo stato corrente.
+     * @param {string} title - Il titolo della discussione.
+     * @returns {{ state: AppState, discussion: Discussion } | null} Nuovo stato e discussione creata, o null se input non valido o gioco completo.
+     */
+    function addDiscussion(state, title) {
+      // Validazione: titolo deve essere una stringa non vuota dopo trim
+      if (typeof title !== 'string') return null;
+      const trimmedTitle = title.trim();
+      if (trimmedTitle.length === 0) return null;
+
+      // Blocco aggiunta se il gioco è completo (30 discussioni risolte)
+      if (isGameComplete(state)) return null;
+
+      const newDiscussion = {
+        id: Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 9),
+        title: trimmedTitle,
+        status: 'open',
+        winner: null,
+        createdAt: Date.now()
+      };
+
+      const newState = {
+        ...state,
+        discussions: [...state.discussions, newDiscussion]
+      };
+
+      return { state: newState, discussion: newDiscussion };
+    }
+
+    /**
+     * Risolve una discussione assegnando un vincitore.
+     * @param {AppState} state - Lo stato corrente.
+     * @param {string} id - L'ID della discussione da risolvere.
+     * @param {"partner1" | "partner2"} winner - Il vincitore.
+     * @returns {AppState | null} Nuovo stato con discussione risolta e punteggio aggiornato, o null se non valido.
+     */
+    function resolveDiscussion(state, id, winner) {
+      // Validazione winner
+      if (winner !== 'partner1' && winner !== 'partner2') return null;
+
+      // Trova la discussione
+      const discussionIndex = state.discussions.findIndex(d => d.id === id);
+      if (discussionIndex === -1) return null;
+
+      const discussion = state.discussions[discussionIndex];
+
+      // Non risolvere se già risolta
+      if (discussion.status === 'resolved') return null;
+
+      // Crea la discussione aggiornata
+      const updatedDiscussion = {
+        ...discussion,
+        status: 'resolved',
+        winner: winner
+      };
+
+      // Crea il nuovo array di discussioni
+      const newDiscussions = state.discussions.map((d, i) =>
+        i === discussionIndex ? updatedDiscussion : d
+      );
+
+      // Incrementa il punteggio del vincitore
+      const newState = {
+        ...state,
+        partner1: winner === 'partner1'
+          ? { ...state.partner1, score: state.partner1.score + 1 }
+          : { ...state.partner1 },
+        partner2: winner === 'partner2'
+          ? { ...state.partner2, score: state.partner2.score + 1 }
+          : { ...state.partner2 },
+        discussions: newDiscussions
+      };
+
+      return newState;
+    }
+
+    /**
+     * Conta le discussioni risolte.
+     * @param {AppState} state - Lo stato corrente.
+     * @returns {number} Numero di discussioni risolte.
+     */
+    function getResolvedCount(state) {
+      return state.discussions.filter(d => d.status === 'resolved').length;
+    }
+
+    /**
+     * Restituisce le discussioni aperte.
+     * @param {AppState} state - Lo stato corrente.
+     * @returns {Discussion[]} Array di discussioni con status "open".
+     */
+    function getOpenDiscussions(state) {
+      return state.discussions.filter(d => d.status === 'open');
+    }
+
+    /**
+     * Restituisce le discussioni risolte.
+     * @param {AppState} state - Lo stato corrente.
+     * @returns {Discussion[]} Array di discussioni con status "resolved".
+     */
+    function getResolvedDiscussions(state) {
+      return state.discussions.filter(d => d.status === 'resolved');
+    }
+
+    /**
+     * Verifica se il gioco è completo (30 discussioni risolte).
+     * @param {AppState} state - Lo stato corrente.
+     * @returns {boolean} true se il numero di discussioni risolte >= targetScore.
+     */
+    function isGameComplete(state) {
+      return getResolvedCount(state) >= state.targetScore;
+    }
+
+    /**
+     * Determina il vincitore del gioco.
+     * @param {AppState} state - Lo stato corrente.
+     * @returns {"partner1" | "partner2" | "tie" | null} Il vincitore, "tie" in caso di parità, o null se il gioco non è completo.
+     */
+    function getWinner(state) {
+      if (!isGameComplete(state)) return null;
+
+      if (state.partner1.score > state.partner2.score) return 'partner1';
+      if (state.partner2.score > state.partner1.score) return 'partner2';
+      return 'tie';
+    }
+
+    /**
+     * Resetta il gioco creando un nuovo stato iniziale.
+     * @returns {AppState} Stato iniziale fresco.
+     */
+    function resetGame() {
+      return createInitialState();
+    }
+
+    // ===========================
+    // LOCALSTORAGE MANAGER
+    // Gestisce la serializzazione/deserializzazione dello stato nel localStorage.
+    // ===========================
+
+    const STORAGE_KEY = "scoreboard-litigate-state";
+
+    /**
+     * Salva lo stato nel localStorage serializzandolo in JSON.
+     * Gestisce silenziosamente eventuali errori (localStorage pieno o non disponibile).
+     * @param {AppState} state - Lo stato da salvare.
+     */
+    function saveState(state) {
+      try {
+        const serialized = JSON.stringify(state);
+        localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (e) {
+        // Silenziosamente ignora errori (localStorage pieno, non disponibile, ecc.)
+      }
+    }
+
+    /**
+     * Carica lo stato dal localStorage, lo deserializza e lo valida.
+     * @returns {AppState | null} Lo stato caricato se valido, null altrimenti.
+     */
+    function loadState() {
+      try {
+        const serialized = localStorage.getItem(STORAGE_KEY);
+        if (serialized === null) return null;
+
+        const parsed = JSON.parse(serialized);
+        if (!validateState(parsed)) return null;
+
+        return parsed;
+      } catch (e) {
+        // JSON corrotto o localStorage non disponibile
+        return null;
+      }
+    }
+
+    /**
+     * Rimuove lo stato dal localStorage.
+     * Gestisce silenziosamente eventuali errori.
+     */
+    function clearState() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        // Silenziosamente ignora errori
+      }
+    }
+
+    /**
+     * Valida la struttura dello stato caricato dal localStorage.
+     * @param {*} state - L'oggetto da validare.
+     * @returns {boolean} true se lo stato ha la struttura attesa.
+     */
+    function validateState(state) {
+      if (state === null || typeof state !== 'object') return false;
+
+      // Valida partner1
+      if (!validatePartner(state.partner1)) return false;
+
+      // Valida partner2
+      if (!validatePartner(state.partner2)) return false;
+
+      // Valida discussions
+      if (!Array.isArray(state.discussions)) return false;
+      for (const d of state.discussions) {
+        if (!validateDiscussion(d)) return false;
+      }
+
+      // Valida targetScore
+      if (typeof state.targetScore !== 'number') return false;
+
+      return true;
+    }
+
+    /**
+     * Valida la struttura di un partner.
+     * @param {*} partner - L'oggetto partner da validare.
+     * @returns {boolean} true se il partner ha name, emoji e score numerico.
+     */
+    function validatePartner(partner) {
+      if (partner === null || typeof partner !== 'object') return false;
+      if (typeof partner.name !== 'string') return false;
+      if (typeof partner.emoji !== 'string') return false;
+      if (typeof partner.score !== 'number') return false;
+      return true;
+    }
+
+    /**
+     * Valida la struttura di una discussione.
+     * @param {*} discussion - L'oggetto discussione da validare.
+     * @returns {boolean} true se la discussione ha id, title, status, winner e createdAt.
+     */
+    function validateDiscussion(discussion) {
+      if (discussion === null || typeof discussion !== 'object') return false;
+      if (typeof discussion.id !== 'string') return false;
+      if (typeof discussion.title !== 'string') return false;
+      if (typeof discussion.status !== 'string') return false;
+      if (discussion.winner !== null && typeof discussion.winner !== 'string') return false;
+      if (typeof discussion.createdAt !== 'number') return false;
+      return true;
+    }
+
+    // ===========================
+    // UI CONTROLLER — Rendering Functions
+    // Leggono lo stato e aggiornano il DOM. Non modificano lo stato.
+    // ===========================
+
+    /**
+     * Aggiorna il tabellone punteggi: punteggi, leader highlight, progress bar.
+     * @param {AppState} state - Lo stato corrente dell'applicazione.
+     */
+    function renderScoreboard(state) {
+      // Aggiorna punteggi
+      document.getElementById('partner1-score').textContent = state.partner1.score;
+      document.getElementById('partner2-score').textContent = state.partner2.score;
+
+      // Gestisci evidenziazione leader
+      const partner1Card = document.getElementById('partner1-card');
+      const partner2Card = document.getElementById('partner2-card');
+      const leaderBadge = document.getElementById('leader-badge');
+      const leaderMessage = document.getElementById('leader-message');
+
+      if (state.partner1.score > state.partner2.score) {
+        partner1Card.classList.add('leader');
+        partner2Card.classList.remove('leader');
+        leaderBadge.hidden = false;
+        var diff1 = state.partner1.score - state.partner2.score;
+        var leaderMsgs1 = [
+          '👨 Lui è in vantaggio! Sarà la volta buona? 🤔',
+          '👨 Lui comanda con ' + diff1 + ' punt' + (diff1 === 1 ? 'o' : 'i') + ' di vantaggio! 💪',
+          '👨 Lui sta volando! Lei, preparati alla rimonta! 🚀'
+        ];
+        leaderMessage.textContent = leaderMsgs1[state.partner1.score % leaderMsgs1.length];
+      } else if (state.partner2.score > state.partner1.score) {
+        partner2Card.classList.add('leader');
+        partner1Card.classList.remove('leader');
+        leaderBadge.hidden = false;
+        var diff2 = state.partner2.score - state.partner1.score;
+        var leaderMsgs2 = [
+          '👩 Lei sta dominando! Come sempre, del resto 💅',
+          '👩 Lei avanti di ' + diff2 + ' punt' + (diff2 === 1 ? 'o' : 'i') + '! Inarrestabile! 🔥',
+          '👩 Lei in testa! Lui, svegliati! ☕'
+        ];
+        leaderMessage.textContent = leaderMsgs2[state.partner2.score % leaderMsgs2.length];
+      } else {
+        partner1Card.classList.remove('leader');
+        partner2Card.classList.remove('leader');
+        if (state.partner1.score > 0) {
+          leaderBadge.hidden = false;
+          leaderMessage.textContent = '⚖️ Parità perfetta! La tensione sale... 😬';
+        } else {
+          leaderBadge.hidden = true;
+        }
+      }
+
+      // Aggiorna progress bar
+      const resolvedCount = getResolvedCount(state);
+      const progressPercent = (resolvedCount / state.targetScore) * 100;
+      document.getElementById('progress-bar-fill').style.width = progressPercent + '%';
+      document.getElementById('resolved-count').textContent = resolvedCount;
+
+      // Aggiorna aria-valuenow sulla progress bar container
+      const progressBarContainer = document.querySelector('.progress-bar-container');
+      progressBarContainer.setAttribute('aria-valuenow', resolvedCount);
+
+      // Aggiorna testo progress con messaggi contestuali
+      const progressTitle = document.querySelector('#progress-section h2');
+      if (resolvedCount === 0) {
+        progressTitle.innerHTML = '📊 Progresso: <span id="resolved-count">0</span>/30 — Tutto da giocare! 🎯';
+      } else if (resolvedCount < 10) {
+        progressTitle.innerHTML = '📊 Progresso: <span id="resolved-count">' + resolvedCount + '</span>/30 — Si comincia! 🔥';
+      } else if (resolvedCount < 20) {
+        progressTitle.innerHTML = '📊 Progresso: <span id="resolved-count">' + resolvedCount + '</span>/30 — A metà strada! ⚡';
+      } else if (resolvedCount < 28) {
+        progressTitle.innerHTML = '📊 Progresso: <span id="resolved-count">' + resolvedCount + '</span>/30 — Ci siamo quasi! 🏁';
+      } else if (resolvedCount < 30) {
+        progressTitle.innerHTML = '📊 Progresso: <span id="resolved-count">' + resolvedCount + '</span>/30 — Mancano solo ' + (30 - resolvedCount) + '! 😱';
+      } else {
+        progressTitle.innerHTML = '📊 Progresso: <span id="resolved-count">30</span>/30 — COMPLETATO! 🏆🎉';
+      }
+    }
+
+    /**
+     * Renderizza le liste di discussioni aperte e risolte.
+     * @param {AppState} state - Lo stato corrente dell'applicazione.
+     */
+    function renderDiscussions(state) {
+      const openDiscussions = getOpenDiscussions(state);
+      const resolvedDiscussions = getResolvedDiscussions(state);
+
+      // --- Discussioni aperte ---
+      const openList = document.getElementById('open-discussions-list');
+      openList.innerHTML = '';
+
+      openDiscussions.forEach(function(d) {
+        const li = document.createElement('li');
+        li.className = 'discussion-item discussion-open';
+        li.setAttribute('data-id', d.id);
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'discussion-title';
+        titleSpan.textContent = d.title;
+
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'discussion-actions';
+
+        const btn1 = document.createElement('button');
+        btn1.className = 'resolve-btn resolve-partner1';
+        btn1.setAttribute('data-winner', 'partner1');
+        btn1.setAttribute('data-id', d.id);
+        btn1.textContent = '👨 Lui ha ragione';
+
+        const btn2 = document.createElement('button');
+        btn2.className = 'resolve-btn resolve-partner2';
+        btn2.setAttribute('data-winner', 'partner2');
+        btn2.setAttribute('data-id', d.id);
+        btn2.textContent = '👩 Lei ha ragione';
+
+        actionsDiv.appendChild(btn1);
+        actionsDiv.appendChild(btn2);
+        li.appendChild(titleSpan);
+        li.appendChild(actionsDiv);
+        openList.appendChild(li);
+      });
+
+      // --- Discussioni risolte ---
+      const resolvedList = document.getElementById('resolved-discussions-list');
+      resolvedList.innerHTML = '';
+
+      resolvedDiscussions.forEach(function(d) {
+        const li = document.createElement('li');
+        li.className = 'discussion-item discussion-resolved';
+        li.setAttribute('data-id', d.id);
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'discussion-title';
+        titleSpan.textContent = d.title;
+
+        const winnerSpan = document.createElement('span');
+        winnerSpan.className = 'discussion-winner';
+        const winnerInfo = d.winner === 'partner1'
+          ? { emoji: state.partner1.emoji, name: state.partner1.name }
+          : { emoji: state.partner2.emoji, name: state.partner2.name };
+        winnerSpan.textContent = '🏆 Vinto da: ' + winnerInfo.emoji + ' ' + winnerInfo.name;
+
+        li.appendChild(titleSpan);
+        li.appendChild(winnerSpan);
+        resolvedList.appendChild(li);
+      });
+
+      // --- Aggiorna contatori badge ---
+      document.getElementById('open-count').textContent = '(' + openDiscussions.length + ')';
+      document.getElementById('resolved-list-count').textContent = '(' + resolvedDiscussions.length + ')';
+
+      // --- Mostra/nascondi messaggi stato vuoto ---
+      document.getElementById('no-open-discussions').hidden = openDiscussions.length > 0;
+      document.getElementById('no-resolved-discussions').hidden = resolvedDiscussions.length > 0;
+    }
+
+    /**
+     * Gestisce la visualizzazione della schermata di fine gioco.
+     * @param {AppState} state - Lo stato corrente dell'applicazione.
+     */
+    function renderGameComplete(state) {
+      const gameCompleteSection = document.getElementById('game-complete-section');
+      const addDiscussionSection = document.getElementById('add-discussion-section');
+
+      if (!isGameComplete(state)) {
+        // Gioco non completo: nascondi schermata finale, mostra form
+        gameCompleteSection.hidden = true;
+        addDiscussionSection.hidden = false;
+        return;
+      }
+
+      // Gioco completo: mostra schermata finale, nascondi form
+      gameCompleteSection.hidden = false;
+      addDiscussionSection.hidden = true;
+
+      const winner = getWinner(state);
+      const titleEl = document.getElementById('game-complete-title');
+      const messageEl = document.getElementById('game-complete-message');
+      const winnerEl = document.getElementById('game-complete-winner');
+
+      if (winner === 'partner1') {
+        titleEl.textContent = '🏆 30 Discussioni Risolte! 🏆';
+        winnerEl.textContent = '👨 Lui ha vinto con ' + state.partner1.score + ' a ' + state.partner2.score + '! 🎉';
+        var msgs1 = [
+          'Aveva ragione lui... stavolta! Ma lei sta già preparando la rivincita 😏',
+          'Il Re delle discussioni ha parlato! 👑 Lei, prendi appunti! 📝',
+          'Lui trionfa! Goditela finché dura, campione... 🥇'
+        ];
+        messageEl.textContent = msgs1[state.partner1.score % msgs1.length];
+      } else if (winner === 'partner2') {
+        titleEl.textContent = '🏆 30 Discussioni Risolte! 🏆';
+        winnerEl.textContent = '👩 Lei ha vinto con ' + state.partner2.score + ' a ' + state.partner1.score + '! 🎉';
+        var msgs2 = [
+          'Aveva ragione lei... come sempre, del resto! 💅✨',
+          'La Regina delle discussioni ha parlato! 👑 Lui, inginocchiati! 🙇',
+          'Lei domina! Nessuna sorpresa qui, vero? 😂'
+        ];
+        messageEl.textContent = msgs2[state.partner2.score % msgs2.length];
+      } else {
+        // tie
+        titleEl.textContent = '🏆 30 Discussioni Risolte! 🏆';
+        winnerEl.textContent = '🤝 Pareggio perfetto: ' + state.partner1.score + ' a ' + state.partner2.score + '!';
+        messageEl.textContent = 'Siete fatti l\'uno per l\'altra! L\'amore vince sempre 💕';
+      }
+    }
+
+    /**
+     * Renderizza l'intera UI chiamando tutte le funzioni di rendering.
+     * @param {AppState} state - Lo stato corrente dell'applicazione.
+     */
+    function renderAll(state) {
+      renderScoreboard(state);
+      renderDiscussions(state);
+      renderGameComplete(state);
+    }
+
+    // ===========================
+    // EVENT HANDLERS & ANIMATIONS
+    // Collegano le interazioni utente alla logica applicativa.
+    // ===========================
+
+    /** Stato corrente dell'applicazione. Modificato dagli event handler. */
+    let appState = null;
+
+    /**
+     * Gestisce il submit del form per aggiungere una nuova discussione.
+     * Valida l'input, aggiorna lo stato, salva e ri-renderizza.
+     * Se il titolo è vuoto mostra shake + errore. Se il gioco è appena completato, celebra.
+     * @param {Event} event - L'evento submit del form.
+     */
+    function onAddDiscussion(event) {
+      event.preventDefault();
+
+      const input = document.getElementById('discussion-title');
+      const formError = document.getElementById('form-error');
+      const title = input.value;
+
+      const result = addDiscussion(appState, title);
+
+      if (result === null) {
+        // Input non valido o gioco completo: mostra errore con shake
+        input.classList.add('input-error');
+        formError.hidden = false;
+
+        // Rimuovi la classe errore al termine dell'animazione shake
+        input.addEventListener('animationend', function handleShakeEnd() {
+          input.classList.remove('input-error');
+          input.removeEventListener('animationend', handleShakeEnd);
+        });
+        return;
+      }
+
+      // Successo: aggiorna stato, pulisci input, salva e renderizza
+      const wasCompleteBefore = isGameComplete(appState);
+      appState = result.state;
+      input.value = '';
+      formError.hidden = true;
+      saveState(appState);
+      renderAll(appState);
+
+      // Aggiungi animazione fadeIn al nuovo item nella lista
+      const newItem = document.querySelector(
+        '#open-discussions-list .discussion-item[data-id="' + result.discussion.id + '"]'
+      );
+      if (newItem) {
+        newItem.classList.add('discussion-new');
+      }
+
+      // Controlla se il gioco è appena stato completato
+      if (!wasCompleteBefore && isGameComplete(appState)) {
+        showCelebration();
+      }
+    }
+
+    /**
+     * Gestisce il click su un bottone vincitore per risolvere una discussione.
+     * Aggiorna lo stato, salva, ri-renderizza e anima il punteggio del vincitore.
+     * @param {string} id - L'ID della discussione da risolvere.
+     * @param {"partner1" | "partner2"} winner - Il vincitore selezionato.
+     */
+    function onResolveDiscussion(id, winner) {
+      const wasCompleteBefore = isGameComplete(appState);
+      const newState = resolveDiscussion(appState, id, winner);
+
+      if (newState === null) return;
+
+      appState = newState;
+      saveState(appState);
+      renderAll(appState);
+
+      // Anima il punteggio del vincitore con pulse
+      const scoreEl = document.getElementById(winner + '-score');
+      if (scoreEl) {
+        scoreEl.classList.add('animate-pulse');
+        scoreEl.addEventListener('animationend', function handlePulseEnd() {
+          scoreEl.classList.remove('animate-pulse');
+          scoreEl.removeEventListener('animationend', handlePulseEnd);
+        });
+      }
+
+      // Controlla se il gioco è appena stato completato
+      if (!wasCompleteBefore && isGameComplete(appState)) {
+        showCelebration();
+      }
+    }
+
+    /**
+     * Gestisce il reset del gioco con conferma utente.
+     * Resetta lo stato, pulisce localStorage e ri-renderizza.
+     */
+    function onResetGame() {
+      var confirmed = confirm('Sei sicuro? Tutti i dati verranno cancellati! 🗑️');
+      if (!confirmed) return;
+
+      appState = resetGame();
+      clearState();
+      renderAll(appState);
+    }
+
+    /**
+     * Mostra un'animazione celebrativa con confetti quando si raggiungono le 30 discussioni.
+     * Crea un overlay con ~50 pezzi di confetti colorati che cadono dall'alto.
+     */
+    function showCelebration() {
+      var overlay = document.createElement('div');
+      overlay.className = 'confetti-overlay';
+
+      var colors = [
+        '#ff6b9d', '#e84393', '#f9ca24', '#f0932b',
+        '#a29bfe', '#6c5ce7', '#00cec9', '#ff7675',
+        '#fab1a0', '#e74c3c', '#fd79a8', '#fdcb6e'
+      ];
+
+      for (var i = 0; i < 50; i++) {
+        var piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+        piece.style.animationDelay = Math.random() * 1.5 + 's';
+        piece.style.width = (6 + Math.random() * 8) + 'px';
+        piece.style.height = (6 + Math.random() * 8) + 'px';
+        overlay.appendChild(piece);
+      }
+
+      document.body.appendChild(overlay);
+
+      // Rimuovi l'overlay dopo che tutte le animazioni sono finite (~4s)
+      setTimeout(function() {
+        if (overlay.parentNode) {
+          overlay.parentNode.removeChild(overlay);
+        }
+      }, 4000);
+    }
+
+    /**
+     * Inizializzazione dell'applicazione al caricamento della pagina.
+     * Carica lo stato da localStorage (o crea uno nuovo), renderizza la UI
+     * e collega tutti gli event listener.
+     */
+    function onPageLoad() {
+      // Carica stato da localStorage o crea stato iniziale
+      var savedState = loadState();
+      appState = savedState !== null ? savedState : createInitialState();
+
+      // Render iniziale
+      renderAll(appState);
+
+      // --- Collega event listener ---
+
+      // Form: aggiunta nuova discussione
+      document.getElementById('add-discussion-form').addEventListener('submit', onAddDiscussion);
+
+      // Bottone reset gioco
+      document.getElementById('reset-game-btn').addEventListener('click', onResetGame);
+
+      // Event delegation: click sui bottoni di risoluzione nella lista discussioni aperte
+      document.getElementById('open-discussions-list').addEventListener('click', function(event) {
+        var target = event.target;
+        if (!target.classList.contains('resolve-btn')) return;
+
+        var id = target.getAttribute('data-id');
+        var winner = target.getAttribute('data-winner');
+        if (id && winner) {
+          onResolveDiscussion(id, winner);
+        }
+      });
+    }
+
+    // Avvia l'applicazione quando il DOM è pronto
+    document.addEventListener('DOMContentLoaded', onPageLoad);
+  </script>
+
+</body>
+</html>
